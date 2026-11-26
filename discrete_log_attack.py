@@ -32,5 +32,16 @@ def attack(p: int, g: int, public_key: int) -> tuple[int, int, float]:
         See the brute force attack tutorial for a full explanation.
     """
 
-    # TODO: Implement the brute force discrete logarithm attack.
-    raise NotImplementedError("Implement the attack here.")
+    start_time = time.perf_counter()
+    
+    value = 1
+    
+    for x in range(MAX_ITERATIONS + 1):
+        if value == public_key:
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
+            return x, x, elapsed_ms
+    
+        value = (value * g) % p
+    
+    elapsed_ms = (time.perf_counter() - start_time) * 1000
+    return -1, MAX_ITERATIONS + 1, elapsed_ms
